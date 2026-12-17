@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malik Hassaam (7spirit) — Developer, Vibe Coder &amp; GFX Designer</title>
+  <meta
+    name="description"
+    content="Portfolio of Malik Hassaam (7spirit / hassaam-50) — Developer working with Python, C, HTML &amp; CSS, exploring Vibe Coding &amp; Prompt Engineering, and experienced GFX Designer."
+  />
+  <meta name="theme-color" content="#07080d" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2322d3ee' stroke-opacity='0.4' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2322d3ee'%3E7s%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Canvas & Noise -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#top" class="brand" aria-label="Malik Hassaam Home">
+        <span class="brand-mark" aria-hidden="true">&lt;7s/&gt;</span>
+        <span class="brand-name">hassaam<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link"><span class="nav-idx">01.</span> About</a></li>
+        <li><a href="#skills" class="nav-link"><span class="nav-idx">02.</span> Stack</a></li>
+        <li><a href="#projects" class="nav-link"><span class="nav-idx">03.</span> Projects</a></li>
+        <li><a href="#gfx" class="nav-link"><span class="nav-idx">04.</span> GFX Studio</a></li>
+        <li><a href="#contact" class="nav-link"><span class="nav-idx">05.</span> Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmd-trigger"
+          aria-label="Open command palette"
+          title="Open Command Palette (Ctrl+K)"
+        >
+          <span class="cmd-icon" aria-hidden="true">⌘</span>
+          <span class="cmd-label">Menu</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <a
+          href="https://github.com/hassaam-50"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline nav-gh"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <ul class="mobile-links">
+        <li><a href="#about" class="mobile-link">01. About</a></li>
+        <li><a href="#skills" class="mobile-link">02. Tech Stack</a></li>
+        <li><a href="#projects" class="mobile-link">03. Projects</a></li>
+        <li><a href="#gfx" class="mobile-link">04. GFX Studio</a></li>
+        <li><a href="#contact" class="mobile-link">05. Contact</a></li>
+      </ul>
+      <div class="mobile-socials">
+        <a href="https://github.com/hassaam-50" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">GitHub (@hassaam-50)</a>
+        <a href="https://www.behance.net/7spiritgfx" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Behance GFX Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">SYS.STATUS:</span> Learning Vibe Coding &amp; Prompt Engineering
+          </div>
+
+          <h1 class="hero-title reveal">
+            Hi, I'm <span class="gradient-text">Malik Hassaam</span>.
+            <span class="hero-subline">
+              I build <span class="type-target" id="type-target">clean code &amp; bold GFX</span><span class="caret" aria-hidden="true">_</span>
+            </span>
+          </h1>
+
+          <p class="hero-desc reveal">
+            Known online as <span class="mono highlight">7spirit</span> — a developer grounded in
+            <strong>Python, C, HTML &amp; CSS</strong>, paired with deep hands-on experience in
+            <strong>GFX Design</strong>. Currently leveling up in <strong>Vibe Coding</strong> &amp;
+            <strong>Prompt Engineering</strong> to ship sharper digital products faster.
+          </p>
+
+          <div class="hero-cta reveal">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>Explore Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="https://www.behance.net/7spiritgfx" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">
+              <span>View GFX on Behance</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <div class="meta-item">
+              <span class="meta-val mono">4+</span>
+              <span class="meta-lbl">Core Languages</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-val mono">GFX</span>
+              <span class="meta-lbl">Experienced Designer</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-val mono">AI-First</span>
+              <span class="meta-lbl">Prompt &amp; Vibe Workflow</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Code Terminal Window -->
+        <div class="hero-terminal reveal">
+          <div class="terminal-window spotlight-card">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="terminal-tabs" role="tablist" aria-label="Profile Code Tabs">
+                <button type="button" class="term-tab active" role="tab" aria-selected="true" data-tab="profile">
+                  profile.py
+                </button>
+                <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab="prompt">
+                  vibe.prompt
+                </button>
+                <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab="core">
+                  engine.c
+                </button>
+              </div>
+            </div>
+
+            <div class="terminal-body">
+              <pre class="code-pane active" id="tab-profile"><code><span class="c-cmt"># ~/7spirit/profile.py</span>
+<span class="c-kw">class</span> <span class="c-cls">Creator</span>:
+    <span class="c-kw">def</span> <span class="c-fn">__init__</span>(<span class="c-arg">self</span>):
+        <span class="c-arg">self</span>.name = <span class="c-str">"Malik Hassaam"</span>
+        <span class="c-arg">self</span>.alias = <span class="c-str">"7spirit"</span>
+        <span class="c-arg">self</span>.code = [<span class="c-str">"Python"</span>, <span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"C"</span>]
+        <span class="c-arg">self</span>.design = <span class="c-str">"Experienced GFX Designer"</span>
+        <span class="c-arg">self</span>.focus = [
+            <span class="c-str">"Vibe Coding"</span>,
+            <span class="c-str">"Prompt Engineering"</span>
+        ]
+
+    <span class="c-kw">def</span> <span class="c-fn">ship</span>(<span class="c-arg">self</span>):
+        <span class="c-kw">return</span> <span class="c-str">"Precision visuals + playable builds"</span>
+
+<span class="c-fn">print</span>(<span class="c-cls">Creator</span>().<span class="c-fn">ship</span>())</code></pre>
+
+              <pre class="code-pane" id="tab-prompt"><code><span class="c-cmt">// ~/7spirit/vibe.prompt</span>
+<span class="c-kw">@role</span>  Code Architect &amp; Visual Director
+<span class="c-kw">@input</span> <span class="c-str">"Neon arcade mechanics + responsive layout"</span>
+
+<span class="c-fn">SYSTEM_CONSTRAINTS</span> {
+  aesthetic : <span class="c-str">"Obsidian Dark / High Contrast"</span>,
+  craft     : <span class="c-str">"60fps Canvas + Clean Semantic CSS"</span>,
+  edge      : <span class="c-str">"GFX-trained eye for hierarchy &amp; glow"</span>
+}
+
+<span class="c-kw">@output</span> -&gt; Iterate fast, verify every pixel,
+           fuse human taste with AI leverage.</code></pre>
+
+              <pre class="code-pane" id="tab-core"><code><span class="c-cmt">/* ~/7spirit/engine.c */</span>
+<span class="c-kw">#include</span> <span class="c-str">&lt;stdio.h&gt;</span>
+
+<span class="c-cls">int</span> <span class="c-fn">main</span>(<span class="c-cls">void</span>) {
+    <span class="c-kw">const char</span> *handles[] = {
+        <span class="c-str">"github:hassaam-50"</span>,
+        <span class="c-str">"behance:7spiritgfx"</span>,
+        <span class="c-str">"discord:7spiritt"</span>
+    };
+    <span class="c-fn">printf</span>(<span class="c-str">"Built from first principles.\n"</span>);
+    <span class="c-kw">return</span> <span class="c-num">0</span>;
+}</code></pre>
+            </div>
+
+            <div class="terminal-footer">
+              <span class="term-status"><span class="status-ok">●</span> Ready</span>
+              <span class="term-hint mono">UTF-8 • LF • Click tabs to inspect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Current Focus Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag mono">01 // WHO I AM</span>
+          <h2 class="section-title">Bridging <span class="gradient-text">Low-Level Logic</span> &amp; <span class="gradient-text-purple">High-Impact Visuals</span></h2>
+          <p class="section-sub">
+            Started by manually coding websites, 2D Python games, and C programs — now combining strong visual GFX instincts with AI-accelerated engineering.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide spotlight-card reveal">
+            <div class="card-badge mono">CURRENT FOCUS</div>
+            <h3>Vibe Coding &amp; Prompt Engineering</h3>
+            <p>
+              I'm actively studying how to turn crisp natural-language specifications, system constraints, and iterative taste into production-grade software. Knowing <strong>Python, C, HTML, and CSS</strong> underneath lets me steer AI outputs accurately instead of guessing blindly.
+            </p>
+            <div class="workflow-pills">
+              <span class="pill">Context Architecture</span>
+              <span class="pill">Constraint Prompting</span>
+              <span class="pill">Rapid Prototyping</span>
+              <span class="pill">UI/UX Polish</span>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="card-badge mono accent-purple">DUAL CRAFT</div>
+            <h3>Developer + GFX Eye</h3>
+            <p>
+              Most devs treat design as an afterthought. Years of <strong>GFX Designing</strong> trained my eye for lighting, composition, typography, and color balance — so my sites and games feel deliberate.
+            </p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="card-badge mono">FOUNDATIONS</div>
+            <h3>Built From Scratch</h3>
+            <p>
+              From memory &amp; control flow in <strong>C</strong> to game loops in <strong>Python</strong> and responsive grids in <strong>HTML/CSS</strong>, I understand the fundamentals behind modern tools.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack & Capabilities -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag mono">02 // TECH STACK &amp; DISCIPLINES</span>
+          <h2 class="section-title">Tools I <span class="gradient-text">Ship</span> With</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-icon cyan">Py</div>
+            <div class="stack-info">
+              <div class="stack-top">
+                <h3>Python</h3>
+                <span class="mono level">Core</span>
+              </div>
+              <p>2D game development, scripting, logic automation, and rapid problem solving.</p>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-icon orange">&lt;/&gt;</div>
+            <div class="stack-info">
+              <div class="stack-top">
+                <h3>HTML &amp; CSS</h3>
+                <span class="mono level">Core</span>
+              </div>
+              <p>Semantic layouts, responsive Flexbox/Grid architectures, keyframe animations, and dark UI systems.</p>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-icon blue">C</div>
+            <div class="stack-info">
+              <div class="stack-top">
+                <h3>C Programming</h3>
+                <span class="mono level">Foundation</span>
+              </div>
+              <p>Structured programming, algorithmic thinking, pointers, and low-level execution fundamentals.</p>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-icon emerald">AI</div>
+            <div class="stack-info">
+              <div class="stack-top">
+                <h3>Vibe Coding &amp; Prompting</h3>
+                <span class="mono level">Active Focus</span>
+              </div>
+              <p>Structured prompting, iterative refinement, and orchestrating AI tools to build full web experiences.</p>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-icon purple">Ps</div>
+            <div class="stack-info">
+              <div class="stack-top">
+                <h3>GFX Design</h3>
+                <span class="mono level">Experienced</span>
+              </div>
+              <p>Visual branding, compositing, thumbnails, esports/social graphics, typography, and color grading.</p>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-icon pink">JS</div>
+            <div class="stack-info">
+              <div class="stack-top">
+                <h3>Browser Canvas / Arcade</h3>
+                <span class="mono level">Project</span>
+              </div>
+              <p>2D browser physics, animation frames, and responsive arcade controls powering Cube Dash.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag mono">03 // FEATURED WORK</span>
+          <h2 class="section-title">Selected <span class="gradient-text">Builds</span></h2>
+          <p class="section-sub">
+            Games, hand-crafted websites, and interactive experiments. Try the live mini arcade preview right below.
+          </p>
+        </div>
+
+        <!-- Flagship Project: Cube Dash + Playable Interactive Demo -->
+        <article class="featured-project spotlight-card reveal">
+          <div class="featured-info">
+            <div class="project-badges">
+              <span class="badge badge-cyan mono">FLAGSHIP // GITHUB</span>
+              <span class="badge badge-outline mono">JavaScript • HTML5 Canvas</span>
+            </div>
+            <h3>Cube Dash — 2D Neon Browser Arcade</h3>
+            <p>
+              A Geometry Dash-inspired 2D rhythm &amp; obstacle arcade game built for the browser. Features neon aesthetics, tight jump physics, spike hazards, particle trails, and instant retry loops.
+            </p>
+            <ul class="project-highlights">
+              <li>Custom 2D physics loop &amp; collision detection</li>
+              <li>Neon glow trail &amp; kinetic cube rotation</li>
+              <li>Hosted open-source on GitHub (<code>hassaam-50/cube-dash</code>)</li>
+            </ul>
+            <div class="project-actions">
+              <a
+                href="https://github.com/hassaam-50/cube-dash"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>View Repo on GitHub</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-glass" id="arcade-toggle-btn">
+                Play Mini Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Mini Cube Dash Canvas -->
+          <div class="arcade-box" aria-label="Interactive Cube Dash Mini Game">
+            <div class="arcade-hud mono">
+              <span>MINI DEMO // CUBE DASH</span>
+              <span>SCORE: <strong id="arcade-score">0</strong> &nbsp;|&nbsp; BEST: <strong id="arcade-best">0</strong></span>
+            </div>
+            <canvas id="arcade-canvas" width="520" height="240"></canvas>
+            <div class="arcade-overlay" id="arcade-overlay">
+              <button type="button" class="btn btn-primary btn-sm" id="arcade-start-btn">
+                ▶ Launch Mini Run
+              </button>
+              <span class="mono arcade-tip">Press SPACE, CLICK, or TAP to jump</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Other Projects Grid -->
+        <div class="projects-grid">
+          <article class="project-card spotlight-card reveal">
+            <div class="project-preview preview-python" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-dots"><span></span><span></span><span></span></div>
+                <div class="mini-py-scene">
+                  <div class="py-player"></div>
+                  <div class="py-target"></div>
+                  <div class="py-grid"></div>
+                </div>
+                <span class="mono mini-label">main.py — 60 FPS</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags mono">
+                <span>Python</span>
+                <span>2D Game</span>
+              </div>
+              <h3>2D Game in Python</h3>
+              <p>
+                Built an interactive 2D game from the ground up in Python, implementing frame-rate independent movement, player controls, score tracking, and obstacle collisions.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal">
+            <div class="project-preview preview-coffee" aria-hidden="true">
+              <div class="coffee-mock">
+                <span class="coffee-pill mono">ROAST &amp; ORIGIN</span>
+                <div class="coffee-title">ARTISAN ESPRESSO</div>
+                <div class="coffee-bar"></div>
+                <div class="coffee-btn">ORDER BLEND</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags mono">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Brand UI</span>
+              </div>
+              <h3>Coffee Brand Website</h3>
+              <p>
+                A warm, editorial coffee brand showcase website designed and hand-coded with responsive layouts, atmospheric styling, and clean product storytelling.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal">
+            <div class="project-preview preview-portfolio" aria-hidden="true">
+              <div class="layout-mock">
+                <div class="lm-nav"></div>
+                <div class="lm-hero">
+                  <div class="lm-line lg"></div>
+                  <div class="lm-line sm"></div>
+                </div>
+                <div class="lm-cards">
+                  <div></div><div></div><div></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags mono">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>Responsive</span>
+              </div>
+              <h3>Portfolio Web Builds</h3>
+              <p>
+                Multiple personal and concept portfolio websites coded manually to sharpen layout architecture, CSS animation timing, and mobile responsiveness.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experienced GFX Design Showcase -->
+    <section id="gfx" class="section">
+      <div class="container">
+        <div class="gfx-wrapper spotlight-card reveal">
+          <div class="gfx-header">
+            <div>
+              <span class="section-tag mono">04 // EXPERIENCED GFX DESIGNER</span>
+              <h2 class="section-title">Visual Craft Beyond <span class="gradient-text-purple">Code</span></h2>
+              <p class="section-sub">
+                Alongside development, I have extensive experience in GFX design — crafting high-contrast compositions, custom typography, lighting effects, and visual identities showcased on Behance.
+              </p>
+            </div>
+            <a
+              href="https://www.behance.net/7spiritgfx"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary magnetic"
+            >
+              <span>Open Behance (7spiritgfx)</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+
+          <div class="gfx-showcase-grid">
+            <a href="https://www.behance.net/7spiritgfx" target="_blank" rel="noopener noreferrer" class="gfx-tile gfx-1">
+              <div class="gfx-art" aria-hidden="true">
+                <span class="gfx-orb"></span>
+                <span class="gfx-type">7SPIRIT</span>
+              </div>
+              <div class="gfx-meta">
+                <span class="mono">01 / BRAND &amp; IDENTITY</span>
+                <h4>Headers, Logos &amp; Social Kits</h4>
+              </div>
+            </a>
+
+            <a href="https://www.behance.net/7spiritgfx" target="_blank" rel="noopener noreferrer" class="gfx-tile gfx-2">
+              <div class="gfx-art" aria-hidden="true">
+                <span class="gfx-grid-lines"></span>
+                <span class="gfx-type">COMPOSITE</span>
+              </div>
+              <div class="gfx-meta">
+                <span class="mono">02 / ART DIRECTION</span>
+                <h4>Manipulations, Glow &amp; Color Grading</h4>
+              </div>
+            </a>
+
+            <a href="https://www.behance.net/7spiritgfx" target="_blank" rel="noopener noreferrer" class="gfx-tile gfx-3">
+              <div class="gfx-art" aria-hidden="true">
+                <span class="gfx-shard"></span>
+                <span class="gfx-type">KEY VISUALS</span>
+              </div>
+              <div class="gfx-meta">
+                <span class="mono">03 / GAMING &amp; CREATOR GFX</span>
+                <h4>Thumbnails, Posters &amp; Banners</h4>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Socials Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card spotlight-card reveal">
+          <div class="contact-top">
+            <span class="section-tag mono">05 // CONNECT</span>
+            <h2 class="section-title">Let's Build or Design Something <span class="gradient-text">Sharp</span></h2>
+            <p class="section-sub">
+              Whether it's coding a web project, experimenting with vibe-coded prototypes, or commissioning GFX work — reach out on any platform below.
+            </p>
+          </div>
+
+          <div class="social-grid">
+            <button type="button" class="social-tile copy-discord" id="copy-discord-btn" data-discord="7spiritt">
+              <div class="social-icon discord" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                </svg>
+              </div>
+              <div class="social-text">
+                <span class="social-label mono">DISCORD (CLICK TO COPY)</span>
+                <strong class="social-handle">7spiritt</strong>
+              </div>
+              <span class="social-action mono" id="discord-copy-badge">Copy</span>
+            </button>
+
+            <a href="https://github.com/hassaam-50" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <div class="social-icon github" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+              </div>
+              <div class="social-text">
+                <span class="social-label mono">GITHUB</span>
+                <strong class="social-handle">hassaam-50</strong>
+              </div>
+              <span class="social-action mono">↗</span>
+            </a>
+
+            <a href="https://www.behance.net/7spiritgfx" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <div class="social-icon behance" aria-hidden="true">
+                <span class="mono" style="font-weight:700;">Bē</span>
+              </div>
+              <div class="social-text">
+                <span class="social-label mono">BEHANCE GFX</span>
+                <strong class="social-handle">behance.net/7spiritgfx</strong>
+              </div>
+              <span class="social-action mono">↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/7spiritlost/" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <div class="social-icon instagram" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="social-text">
+                <span class="social-label mono">INSTAGRAM</span>
+                <strong class="social-handle">@7spiritlost</strong>
+              </div>
+              <span class="social-action mono">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">
+        &lt;7s/&gt; Designed &amp; coded by <strong>Malik Hassaam</strong> (<span class="highlight">7spirit</span>)
+      </p>
+      <p class="mono footer-note">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for Command Palette</p>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-modal" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-header">
+        <span class="mono cmd-prompt">&gt;_</span>
+        <input
+          type="text"
+          id="cmd-input"
+          placeholder="Type a command or jump to section..."
+          autocomplete="off"
+          aria-label="Command palette search"
+        />
+        <button type="button" class="cmd-esc mono" id="cmd-close">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list">
+        <span class="cmd-group mono" id="cmd-title">NAVIGATION</span>
+        <button type="button" class="cmd-item" data-action="scroll" data-target="#about">
+          <span>Go to About &amp; Vibe Coding</span><kbd>01</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-action="scroll" data-target="#skills">
+          <span>Go to Tech Stack</span><kbd>02</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-action="scroll" data-target="#projects">
+          <span>Go to Projects &amp; Cube Dash</span><kbd>03</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-action="scroll" data-target="#gfx">
+          <span>Go to GFX Studio</span><kbd>04</kbd>
+        </button>
+        <span class="cmd-group mono">ACTIONS &amp; LINKS</span>
+        <button type="button" class="cmd-item" data-action="copy-discord">
+          <span>Copy Discord Username (7spiritt)</span><kbd>COPY</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-action="url" data-url="https://github.com/hassaam-50">
+          <span>Open GitHub (hassaam-50)</span><kbd>↗</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-action="url" data-url="https://www.behance.net/7spiritgfx">
+          <span>Open Behance GFX (7spiritgfx)</span><kbd>↗</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-action="url" data-url="https://www.instagram.com/7spiritlost/">
+          <span>Open Instagram (@7spiritlost)</span><kbd>↗</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
