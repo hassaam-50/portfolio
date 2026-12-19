@@ -961,6 +961,209 @@ code,
   color: var(--text-muted);
 }
 
+/* ChatNow project preview — a compact illustration of the live messenger */
+.chatnow-feature {
+  scroll-margin-top: 100px;
+}
+
+.chatnow-preview {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(164, 239, 173, 0.25);
+  background: #10131a;
+  box-shadow: inset 0 0 40px rgba(164, 239, 173, 0.04);
+}
+
+.chatnow-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.95rem;
+  background: #171b25;
+  border-bottom: 1px solid #2b3342;
+}
+
+.chatnow-preview-brand {
+  color: #f3f6fc;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.chatnow-preview-brand > span {
+  color: #a4efad;
+}
+
+.chatnow-preview-caption {
+  font-size: 0.66rem;
+  color: #98a4b9;
+}
+
+.chatnow-preview-body {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(104px, 0.8fr) minmax(0, 1.45fr);
+  min-height: 235px;
+}
+
+.chatnow-preview-sidebar {
+  background: #161a24;
+  border-right: 1px solid #2b3342;
+  padding: 0.8rem 0.55rem;
+  min-width: 0;
+}
+
+.chatnow-preview-title {
+  font-size: 0.82rem;
+  font-weight: 650;
+  margin: 0 0 0.7rem 0.2rem;
+}
+
+.chatnow-preview-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  margin-bottom: 0.3rem;
+  min-width: 0;
+}
+
+.chatnow-preview-contact.active {
+  background: #263c30;
+  border-color: #3b5244;
+}
+
+.chatnow-preview-avatar {
+  display: grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 8px;
+  background: #4b7158;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.67rem;
+}
+
+.chatnow-preview-avatar.violet {
+  background: #675b8a;
+}
+
+.chatnow-preview-contact > div, .chatnow-preview-recipient > div {
+  min-width: 0;
+}
+
+.chatnow-preview-contact strong, .chatnow-preview-recipient strong {
+  display: block;
+  color: #f3f6fc;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatnow-preview-contact small, .chatnow-preview-recipient small {
+  display: block;
+  font-size: 0.59rem;
+  color: #a0aabb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatnow-preview-conversation {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatnow-preview-recipient {
+  padding: 0.65rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  border-bottom: 1px solid #2b3342;
+}
+
+.chatnow-preview-bubbles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding: 0.6rem;
+  min-width: 0;
+}
+
+.chatnow-preview-message {
+  align-self: flex-start;
+  display: block;
+  max-width: 91%;
+  overflow-wrap: anywhere;
+  background: #252c3a;
+  border: 1px solid #343e50;
+  color: #edf0f5;
+  border-radius: 4px 10px 10px 10px;
+  padding: 0.47rem 0.55rem;
+  font-size: 0.70rem;
+  line-height: 1.4;
+}
+
+.chatnow-preview-message.own {
+  align-self: flex-end;
+  background: #263e2f;
+  border-color: #3d5b45;
+  border-radius: 10px 4px 10px 10px;
+}
+
+.chatnow-preview-composer {
+  margin: 0.55rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.5rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1c222e;
+  border: 1px solid #3a4455;
+  color: #a0aabb;
+  font-size: 0.65rem;
+  min-width: 0;
+}
+
+.chatnow-preview-composer > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chatnow-preview-send {
+  background: #a4efad;
+  color: #173521;
+  padding: 0.28rem 0.48rem;
+  border-radius: 5px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 420px) {
+  .chatnow-preview-body {
+    grid-template-columns: minmax(84px, 0.7fr) minmax(0, 1fr);
+    min-height: 208px;
+  }
+  .chatnow-preview-sidebar { padding: 0.55rem 0.22rem; }
+  .chatnow-preview-contact { gap: 0.25rem; padding: 0.35rem 0.15rem; }
+  .chatnow-preview-contact .chatnow-preview-avatar { width: 19px; height: 19px; flex-basis: 19px; }
+}
+
 /* Other Projects Grid */
 .projects-grid {
   display: grid;
